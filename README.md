@@ -1,4 +1,4 @@
-[![GameSpice Telemetry - GameSpice addon](docs/banner.png)](https://moddingcommunity.com/a/138-gs-telemetry)
+[![GameSpice Telemetry - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/telemetry/main/docs/banner.png)](https://moddingcommunity.com/a/138-gs-telemetry)
 
 Godot 4.7+ addon for opt-in gameplay and performance analytics: named events with a declared schema, session and funnel rollups, error and crash summaries, batched shipping to the TMC backbone, and an off switch the player controls. Part of the GameSpice addon family; needs only GameSpice Core.
 
