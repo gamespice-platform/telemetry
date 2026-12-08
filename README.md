@@ -8,10 +8,26 @@ Telemetry here is a small, honest pipe. You declare every event and field up fro
 
 Unsent events survive a restart: `queue.to_array()` and `queue.load_array()` hand the waiting events to GameSpice Save or a file. After a failed send the wait before the next automatic flush doubles, up to `max_backoff_seconds` (0 keeps the interval), and a success resets it. The queue drops its oldest event by moving a head index, so a full queue costs no more per event than an empty one. The node also flushes when the game closes or is paused (`flush_on_exit`).
 
-## Install
+## What it does
+
+| Feature | State |
+| --- | --- |
+| Named events with a declared schema | Works |
+| Session and funnel rollups, error and crash summaries | Works |
+| Batched shipping to the TMC backbone (`endpoint`, `flush_seconds`, `batch_size`) | Works |
+| Player-controlled off switch; off by default (`enabled`) | Works |
+| Session sampling (`sample_rate`) and a bounded queue | Works |
+| Unknown events refused unless `allow_unknown_events` | Works |
+
+## Install / Getting started
 
 1. Copy `addons/gs_telemetry/` and `addons/gs_core/` into your project.
 2. Enable GameSpice Telemetry in *Project > Project Settings > Plugins*.
+
+```bash
+git clone https://github.com/gamespice-platform/telemetry
+cp -r telemetry/addons/gs_telemetry your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Quick start
 
